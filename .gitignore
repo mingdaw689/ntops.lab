@@ -9,6 +9,7 @@ build/
 dist/
 *.egg-info/
 .ninetoothed/
+artifacts/
 *.log
 htmlcov/
 .coverage

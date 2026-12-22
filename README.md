@@ -142,6 +142,24 @@ NTOPS_RUN_OPERATOR_VALIDATION=1 python -m pytest tests/test_operator_gpu_validat
 Running every GPU check can take a while because many operators compile kernels
 on first use.
 
+### NVIDIA Steady-State Benchmarks
+
+`scripts/benchmark_nvidia.py` runs the selected operator specs, checks their
+PyTorch parity, and records CUDA-event timings in JSON. The timed loop reuses
+the output tensors so it measures steady-state kernel execution. Pass
+`--include-allocation` when the complete operator API, including output
+allocation, should be measured.
+
+```bash
+PYTHONPATH=src python scripts/benchmark_nvidia.py \
+  --operator softmax --operator log_softmax \
+  --warmup 30 --iterations 100 --batch 20 \
+  --output artifacts/nvidia.json
+```
+
+Use `--ninetoothed-root` to compare another NineToothed checkout with the same
+ntops.lab revision and measurement settings.
+
 ## Compilation Cache
 
 NineToothed and Triton already use content-addressed disk caches. Generated
